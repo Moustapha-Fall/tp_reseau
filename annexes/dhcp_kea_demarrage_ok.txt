@@ -1,0 +1,94 @@
+moustapha@TPRx:~$ mariadb -h 127.0.0.1 -u kea -p'KeaTP2026!' kea -e "SELECT COUNT(*) FROM lease4;"
+sudo kea-admin db-version mysql -u kea -p 'KeaTP2026!' -n kea -h 127.0.0.1
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+[sudo: authenticate] Mot de passe :
+30.0
+
+moustapha@TPRx:~$ sudo sed -i 's/"host": "localhost"/"host": "127.0.0.1", "port": 3306/' /etc/kea/kea-dhcp4.conf
+sudo grep -n host /etc/kea/kea-dhcp4.conf
+9:      "password": "KeaTP2026!", "host": "127.0.0.1", "port": 3306
+moustapha@TPRx:~$ sudo systemctl restart kea-dhcp4-server
+sleep 2
+sudo systemctl status kea-dhcp4-server --no-pager
+sudo journalctl -u kea-dhcp4-server -n 8 --no-pager -l
+sudo ss -ulnp | grep ':67'
+● kea-dhcp4-server.service - Kea IPv4 DHCP daemon
+     Loaded: loaded (/usr/lib/systemd/system/kea-dhcp4-server.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-03 21:57:01 UTC; 2s ago
+ Invocation: f1d247f1208548f2808678f4816fd6e9
+       Docs: man:kea-dhcp4(8)
+   Main PID: 16401 (kea-dhcp4)
+      Tasks: 7 (limit: 4023)
+     Memory: 11.2M (peak: 11.5M)
+        CPU: 101ms
+     CGroup: /system.slice/kea-dhcp4-server.service
+             └─16401 /usr/sbin/kea-dhcp4 -c /etc/kea/kea-dhcp4.conf
+
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.hooks/16401.…loaded
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.dhcpsrv/1640… mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.hosts/16401.… mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.dhcpsrv/1640… mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.database/164… mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.dhcp4/16401.…sabled
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.744 INFO  [kea-dhcp4.mysql-lb-hoo…er=kea
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.857 INFO  [kea-dhcp4.dhcpsrv/1640…0.0/24
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.859 INFO  [kea-dhcp4.dhcp4/16401.…ze: 64
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.859 INFO  [kea-dhcp4.dhcp4/16401.…tarted
+Hint: Some lines were ellipsized, use -l to show in full.
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.hosts/16401.124338292542592] HOSTS_BACKENDS_REGISTERED the following host backend types are available: mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.dhcpsrv/16401.124338292542592] DHCPSRV_FORENSIC_BACKENDS_REGISTERED the following forensic backend types are available: mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.database/16401.124338292542592] CONFIG_BACKENDS_REGISTERED the following config backend types are available: mysql
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.740 INFO  [kea-dhcp4.dhcp4/16401.124338292542592] DHCP4_CONFIG_COMPLETE DHCPv4 server has completed configuration: added IPv4 subnets: 1; DDNS: disabled
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.744 INFO  [kea-dhcp4.mysql-lb-hooks/16401.124338292542592] MYSQL_LB_DB opening MySQL lease database: host=127.0.0.1 name=kea password=***** port=3306 type=mysql universe=4 user=kea
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.857 INFO  [kea-dhcp4.dhcpsrv/16401.124338292542592] DHCPSRV_CFGMGR_USE_ALLOCATOR using the iterative allocator for V4 leases in subnet 10.10.10.0/24
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.859 INFO  [kea-dhcp4.dhcp4/16401.124338292542592] DHCP4_MULTI_THREADING_INFO enabled: yes, number of threads: 2, queue size: 64
+déc 03 21:57:01 TPRx kea-dhcp4[16401]: 2026-12-03 21:57:01.859 INFO  [kea-dhcp4.dhcp4/16401.124338292542592] DHCP4_STARTED Kea DHCPv4 server version 3.0.3 started
+UNCONN 0      0                                         10.10.10.1:67         0.0.0.0:*    users:(("kea-dhcp4",pid=16401,fd=11))
+moustapha@TPRx:~$
+
+
+moustapha@TPRx:~$ sudo mariadb
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 41
+Server version: 11.8.6-MariaDB-5ubuntu0.1 from Ubuntu -- Please help get to 10k stars at https://github.com/MariaDB/Server
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> sudo mariadb -e "ALTER USER 'kea'@'localhost' IDENTIFIED BY 'KeaTP2026!'; FLUSH PRIVILEGES;"
+    -> mariadb -u kea -p'KeaTP2026!' kea -e "SELECT COUNT(*) FROM lease4;"
+    -> sudo kea-admin db-version mysql -u kea -p 'KeaTP2026!' -n kea
+    ->
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'sudo mariadb -e "ALTER USER 'kea'@'localhost' IDENTIFIED BY 'KeaTP2026!'; FLU...' at line 1
+MariaDB [(none)]>
+MariaDB [(none)]> sudo mariadb -e "ALTER USER 'kea'@'localhost' IDENTIFIED BY 'KeaTP2026!'; FLUSH PRIVILEGES;"
+    -> mariadb -u kea -p'KeaTP2026!' kea -e "SELECT COUNT(*) FROM lease4;"
+    -> sudo kea-admin db-version mysql -u kea -p 'KeaTP2026!' -n kea
+    -> ^C
+MariaDB [(none)]>
+
+
+
+
+
+
+
+
+
+
+
+MariaDB [(none)]> ALTER USER 'kea'@'localhost' IDENTIFIED BY 'KeaTP2026!';
+Query OK, 0 rows affected (0,011 sec)
+
+MariaDB [(none)]> FLUSH PRIVILEGES;
+Query OK, 0 rows affected (0,001 sec)
+
+MariaDB [(none)]> EXIT;
+Bye
+moustapha@TPRx:~$

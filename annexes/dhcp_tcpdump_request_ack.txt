@@ -1,0 +1,64 @@
+moustapha@TPRx:~$ sudo tcpdump -i zttqh5rt2i -n -v port 67 or port 68
+tcpdump: listening on zttqh5rt2i, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+22:00:48.032315 IP (tos 0x0, ttl 64, id 15754, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 5e:b0:c2:65:42:1d, length 300, xid 0x2df32501, Flags [none]
+          Client-Ethernet-Address 5e:b0:c2:65:42:1d
+          Vendor-rfc1048 Extensions
+            Magic Cookie 0x63825363
+            DHCP-Message (53), length 1: Request
+            Requested-IP (50), length 4: 10.10.10.100
+            Parameter-Request (55), length 12:
+              Subnet-Mask (1), Classless-Static-Route (121), Default-Gateway (3), Domain-Name-Server (6)
+              Hostname (12), Domain-Name (15), MTU (26), BR (28)
+              Static-Route (33), NTP (42), Server-ID (54), Unknown (119)
+            MSZ (57), length 2: 2788
+            Client-ID (61), length 19: hardware-type 255, c2:65:42:1d:00:01:00:01:32:a4:9d:45:5e:b0:c2:65:42:1d
+            Hostname (12), length 6: "Lenovo"
+            Unknown (145), length 1: 1
+22:00:48.036212 IP (tos 0x10, ttl 128, id 0, offset 0, flags [DF], proto UDP (17), length 347)
+    10.10.10.1.67 > 10.10.10.100.68: BOOTP/DHCP, Reply, length 319, xid 0x2df32501, Flags [none]
+          Your-IP 10.10.10.100
+          Client-Ethernet-Address 5e:b0:c2:65:42:1d
+          Vendor-rfc1048 Extensions
+            Magic Cookie 0x63825363
+            DHCP-Message (53), length 1: ACK
+            Subnet-Mask (1), length 4: 255.255.255.0
+            Default-Gateway (3), length 4: 10.10.10.1
+            Domain-Name-Server (6), length 8: 8.8.8.8,1.1.1.1
+            Hostname (12), length 6: "lenovo"
+            Lease-Time (51), length 4: 3391
+            Server-ID (54), length 4: 10.10.10.1
+            RN (58), length 4: 900
+            RB (59), length 4: 1800
+            Client-ID (61), length 19: hardware-type 255, c2:65:42:1d:00:01:00:01:32:a4:9d:45:5e:b0:c2:65:42:1d
+22:03:32.902150 IP (tos 0x0, ttl 64, id 14847, offset 0, flags [none], proto UDP (17), length 335)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 5e:16:ff:4a:91:22, length 307, xid 0xc9e93358, Flags [none]
+          Client-Ethernet-Address 5e:16:ff:4a:91:22
+          Vendor-rfc1048 Extensions
+            Magic Cookie 0x63825363
+            DHCP-Message (53), length 1: Request
+            Requested-IP (50), length 4: 10.10.10.101
+            Parameter-Request (55), length 12:
+              Subnet-Mask (1), Classless-Static-Route (121), Default-Gateway (3), Domain-Name-Server (6)
+              Hostname (12), Domain-Name (15), MTU (26), BR (28)
+              Static-Route (33), NTP (42), Server-ID (54), Unknown (119)
+            MSZ (57), length 2: 2788
+            Client-ID (61), length 19: hardware-type 255, ff:4a:91:22:00:01:00:01:32:a4:9d:cd:5e:16:ff:4a:91:22
+            Hostname (12), length 13: "ubuntu-server"
+            Unknown (145), length 1: 1
+22:03:32.904983 IP (tos 0x10, ttl 128, id 0, offset 0, flags [DF], proto UDP (17), length 354)
+    10.10.10.1.67 > 10.10.10.101.68: BOOTP/DHCP, Reply, length 326, xid 0xc9e93358, Flags [none]
+          Your-IP 10.10.10.101
+          Client-Ethernet-Address 5e:16:ff:4a:91:22
+          Vendor-rfc1048 Extensions
+            Magic Cookie 0x63825363
+            DHCP-Message (53), length 1: ACK
+            Subnet-Mask (1), length 4: 255.255.255.0
+            Default-Gateway (3), length 4: 10.10.10.1
+            Domain-Name-Server (6), length 8: 8.8.8.8,1.1.1.1
+            Hostname (12), length 13: "ubuntu-server"
+            Lease-Time (51), length 4: 3238
+            Server-ID (54), length 4: 10.10.10.1
+            RN (58), length 4: 900
+            RB (59), length 4: 1800
+            Client-ID (61), length 19: hardware-type 255, ff:4a:91:22:00:01:00:01:32:a4:9d:cd:5e:16:ff:4a:91:22

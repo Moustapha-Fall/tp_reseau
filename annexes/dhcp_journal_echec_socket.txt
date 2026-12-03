@@ -1,0 +1,61 @@
+moustapha@TPRx:~$ sudo mariadb -e "ALTER USER 'kea'@'localhost' IDENTIFIED BY 'KeaTP2026!'; FLUSH PRIVILEGES;"
+bash: !': event not found
+moustapha@TPRx:~$ sudo mariadb kea -e "SELECT INET_NTOA(address) AS ip, HEX(hwaddr) AS mac, valid_lifetime AS bail_s, expire, hostname FROM lease4;"
+moustapha@TPRx:~$ sudo mariadb -e "ALTER USER 'kea'@'localhost' IDENTIFIED BY 'KeaTP2026!'; FLUSH PRIVILEGES;"
+bash: !': event not found
+moustapha@TPRx:~$ mariadb -u kea -p'KeaTP2026!' kea -e "SELECT COUNT(*) FROM lease4;"
+ERROR 1045 (28000): Access denied for user 'kea'@'localhost' (using password: YES)
+moustapha@TPRx:~$ sudo kea-admin db-version mysql -u kea -p 'KeaTP2026!' -n kea
+ERROR 1045 (28000): Access denied for user 'kea'@'localhost' (using password: YES)
+Failed to get schema version, mysql status  1
+
+moustapha@TPRx:~$ sudo systemctl restart kea-dhcp4-server
+sleep 2
+sudo systemctl status kea-dhcp4-server --no-pager
+sudo journalctl -u kea-dhcp4-server -n 20 --no-pager -l
+sudo ss -ulnp | grep ':67'
+× kea-dhcp4-server.service - Kea IPv4 DHCP daemon
+     Loaded: loaded (/usr/lib/systemd/system/kea-dhcp4-server.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Thu 2026-12-03 21:51:02 UTC; 1s ago
+   Duration: 139ms
+ Invocation: 4f3b4f003a1b46edac4ff52fd0e5d179
+       Docs: man:kea-dhcp4(8)
+    Process: 16219 ExecStart=/usr/sbin/kea-dhcp4 -c /etc/kea/kea-dhcp4.conf (code=exited, status=1/FAILURE)
+   Main PID: 16219 (code=exited, status=1/FAILURE)
+   Mem peak: 9.7M
+        CPU: 72ms
+
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.661 INFO  [kea-dhcp4.dhcpsrv/1621… mysql
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.661 INFO  [kea-dhcp4.database/162… mysql
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.661 INFO  [kea-dhcp4.dhcp4/16219.…sabled
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.665 INFO  [kea-dhcp4.mysql-lb-hoo…er=kea
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.669 ERROR [kea-dhcp4.dhcp4/16219.…' (13)
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.671 ERROR [kea-dhcp4.dhcp4/16219.…' (13)
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.671 INFO  [kea-dhcp4.mysql-lb-hoo…essful
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.673 INFO  [kea-dhcp4.hooks/16219.…closed
+déc 03 21:51:02 TPRx systemd[1]: kea-dhcp4-server.service: Main process exited, code=exited,…AILURE
+déc 03 21:51:02 TPRx systemd[1]: kea-dhcp4-server.service: Failed with result 'exit-code'.
+Hint: Some lines were ellipsized, use -l to show in full.
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.644 WARN  [kea-dhcp4.dhcp4/16219.134073433574528] DHCP4_RESERVATIONS_LOOKUP_FIRST_ENABLED Multi-threading is enabled and host reservations lookup is always performed first.
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.649 INFO  [kea-dhcp4.hooks/16219.134073433574528] HOOKS_LIBRARY_CLOSED hooks library /usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_mysql.so successfully closed
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.651 INFO  [kea-dhcp4.dhcpsrv/16219.134073433574528] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been added to configuration: 10.10.10.0/24 with params: t1=900, t2=1800, valid-lifetime=3600
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.651 INFO  [kea-dhcp4.dhcpsrv/16219.134073433574528] DHCPSRV_CFGMGR_SOCKET_TYPE_SELECT using socket type raw
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.651 INFO  [kea-dhcp4.dhcpsrv/16219.134073433574528] DHCPSRV_CFGMGR_ADD_IFACE listening on interface zttqh5rt2i
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.651 INFO  [kea-dhcp4.dhcpsrv/16219.134073433574528] DHCPSRV_CFGMGR_SOCKET_TYPE_DEFAULT "dhcp-socket-type" not specified , using default socket type raw
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.654 INFO  [kea-dhcp4.mysql-lb-hooks/16219.134073433574528] MYSQL_INIT_OK loading MySQL hooks library successful
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.658 INFO  [kea-dhcp4.hooks/16219.134073433574528] HOOKS_LIBRARY_LOADED hooks library /usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_mysql.so successfully loaded
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.659 INFO  [kea-dhcp4.dhcpsrv/16219.134073433574528] DHCPSRV_LEASE_MGR_BACKENDS_REGISTERED the following lease backend types are available: memfile mysql
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.660 INFO  [kea-dhcp4.hosts/16219.134073433574528] HOSTS_BACKENDS_REGISTERED the following host backend types are available: mysql
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.661 INFO  [kea-dhcp4.dhcpsrv/16219.134073433574528] DHCPSRV_FORENSIC_BACKENDS_REGISTERED the following forensic backend types are available: mysql
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.661 INFO  [kea-dhcp4.database/16219.134073433574528] CONFIG_BACKENDS_REGISTERED the following config backend types are available: mysql
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.661 INFO  [kea-dhcp4.dhcp4/16219.134073433574528] DHCP4_CONFIG_COMPLETE DHCPv4 server has completed configuration: added IPv4 subnets: 1; DDNS: disabled
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.665 INFO  [kea-dhcp4.mysql-lb-hooks/16219.134073433574528] MYSQL_LB_DB opening MySQL lease database: host=localhost name=kea password=***** type=mysql universe=4 user=kea
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.669 ERROR [kea-dhcp4.dhcp4/16219.134073433574528] DHCP4_CONFIG_LOAD_FAIL configuration error using file: /etc/kea/kea-dhcp4.conf, reason: Unable to open database: Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (13)
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.671 ERROR [kea-dhcp4.dhcp4/16219.134073433574528] DHCP4_INIT_FAIL failed to initialize Kea server: configuration error using file '/etc/kea/kea-dhcp4.conf': Unable to open database: Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (13)
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.671 INFO  [kea-dhcp4.mysql-lb-hooks/16219.134073433574528] MYSQL_DEINIT_OK unloading MySQL hooks library successful
+déc 03 21:51:02 TPRx kea-dhcp4[16219]: 2026-12-03 21:51:02.673 INFO  [kea-dhcp4.hooks/16219.134073433574528] HOOKS_LIBRARY_CLOSED hooks library /usr/lib/x86_64-linux-gnu/kea/hooks/libdhcp_mysql.so successfully closed
+déc 03 21:51:02 TPRx systemd[1]: kea-dhcp4-server.service: Main process exited, code=exited, status=1/FAILURE
+déc 03 21:51:02 TPRx systemd[1]: kea-dhcp4-server.service: Failed with result 'exit-code'.
+moustapha@TPRx:~$
+
+
