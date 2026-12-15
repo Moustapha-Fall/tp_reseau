@@ -1,0 +1,15 @@
+# /etc/systemd/system/novnc.service - noVNC sur 192.168.56.10:6080
+# websockify sert /opt/noVNC et relaie vers le VNC local (display :2 = port 5902)
+[Unit]
+Description=noVNC (websockify) pour bureau.glsi.lan
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/opt/noVNC/utils/websockify/run --web /opt/noVNC 192.168.56.10:6080 localhost:5902
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

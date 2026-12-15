@@ -1,0 +1,9 @@
+# Ligne ajoutee a la fin de /etc/fstab sur cli-linux :
+//pc-win.glsi.lan/Direction /mnt/direction cifs credentials=/etc/cifs-credentials/pcwin-direction,vers=3.1.1,uid=1000,gid=1000,file_mode=0660,dir_mode=0770,_netdev,nofail,x-systemd.automount,x-systemd.mount-timeout=15 0 0
+#
+# credentials=...      : identifiants dans un fichier root:root 600, pas dans fstab (lisible par tous)
+# vers=3.1.1           : SMB 3.1.1 impose (jamais SMBv1)
+# uid/gid/file_mode    : proprietaire et droits affiches cote Linux
+# _netdev              : montage qui a besoin du reseau
+# nofail               : le demarrage ne bloque pas si PC-WIN est eteint
+# x-systemd.automount  : monte au premier acces au dossier (reseau et DNS prets)

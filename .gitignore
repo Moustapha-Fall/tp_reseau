@@ -1,0 +1,14 @@
+# Secrets : jamais dans le depot
+*.secrets
+*.credentials
+configs/kea/kea-lease-db.json
+.env
+# Captures reseau brutes : contiennent les echanges d'authentification NTLM
+*.pcap
+*.pcapng
+# Resultats bruts des tests (on garde seulement les rapports .txt)
+tests/resultats/*.pcap
+# Divers
+*.swp
+*~
+.obsidian/

@@ -1,0 +1,29 @@
+# Matrice des droits SMARTTECH (glsi.lan) - seule source de verite
+# Droits : ecriture | lecture (absent = aucun). "qui" : "@groupe" ou un utilisateur.
+# Aucun mot de passe ici.
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  - nom: bouki
+    groupes: [glsi]
+  - nom: toto
+    groupes: [glsi]
+  - nom: dg
+    groupes: [glsi, direction]
+
+partages:
+  - nom: projets
+    chemin: /srv/samba/projets
+    acces:
+      - qui: "@glsi"
+        droit: ecriture
+
+  - nom: direction
+    chemin: /srv/samba/direction
+    chiffrement: obligatoire
+    acces:
+      - qui: "@direction"
+        droit: ecriture
+# [homes] : chaque utilisateur a son dossier /home/<nom>, gere automatiquement.

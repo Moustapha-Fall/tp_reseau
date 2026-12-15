@@ -1,0 +1,23 @@
+@page { size: A4; margin: 20mm 20mm 20mm 20mm; }
+body { font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 12pt; line-height: 1.35; color: #000; }
+h1, h2, h3 { font-family: "Times New Roman", "Liberation Serif", Times, serif; color: #000; font-weight: bold; page-break-after: avoid; }
+h2 { font-size: 14pt; margin: 18px 0 6px 0; }
+h3 { font-size: 12.5pt; margin: 12px 0 4px 0; }
+p { margin: 5px 0; text-align: justify; }
+ul, ol { margin: 4px 0; padding-left: 24px; }
+li { margin: 2px 0; text-align: justify; }
+img { display: block; margin: 6px auto 2px auto; max-width: 100%; max-height: 105mm; width: auto; height: auto; }
+p > em:only-child { display: block; text-align: center; font-size: 11pt; margin: 0 0 8px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 11pt; margin: 6px 0 8px 0; }
+th, td { border: 1px solid #000; padding: 3px 5px; vertical-align: top; text-align: left; }
+th { font-weight: bold; }
+code { font-family: "Liberation Mono", "Courier New", monospace; font-size: 10pt; }
+pre { border: 1px solid #000; padding: 6px; font-size: 9pt; line-height: 1.2; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+pre code { font-size: 9pt; }
+a { color: #000; text-decoration: none; }
+.garde { text-align: center; padding-top: 110px; }
+.garde img { width: 200px; max-height: none; margin: 0 auto 40px auto; }
+.titre-garde { font-family: "Liberation Sans", Arial, sans-serif; font-size: 22pt; margin-bottom: 18px; }
+.sous-titre { font-size: 15pt; text-align: center; margin-bottom: 60px; }
+.infos { font-size: 15pt; text-align: center; line-height: 1.9; margin-bottom: 40px; }
+.annee { font-size: 15pt; text-align: center; }

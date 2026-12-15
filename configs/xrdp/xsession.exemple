@@ -1,0 +1,6 @@
+# ~/.xsession de l'utilisateur RDP : session X11 legere (IceWM), son propre bus D-Bus
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+unset WAYLAND_DISPLAY
+export XDG_SESSION_TYPE=x11
+exec dbus-launch --exit-with-session icewm-session

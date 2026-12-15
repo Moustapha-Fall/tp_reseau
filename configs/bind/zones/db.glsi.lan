@@ -1,0 +1,15 @@
+; Zone directe glsi.lan - incrementer le serial a chaque modification
+$TTL    86400
+@       IN  SOA srv.glsi.lan. admin.glsi.lan. (
+                2026121401  ; Serial (AAAAMMJJnn)
+                3600        ; Refresh
+                900         ; Retry
+                604800      ; Expire
+                3600 )      ; TTL negatif
+@           IN  NS      srv.glsi.lan.
+srv         IN  A       192.168.56.10
+pc-win      IN  A       192.168.56.1
+cli-linux   IN  A       192.168.56.50
+; Alias vers srv (pas de CNAME a l'apex)
+fichiers    IN  CNAME   srv.glsi.lan.
+bureau      IN  CNAME   srv.glsi.lan.

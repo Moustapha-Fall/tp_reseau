@@ -1,0 +1,73 @@
+Tests TP synthese SMARTTECH - 14/12/2026 22:51:02 - machine cli-linux
+
+== Recuperation de la matrice et des secrets depuis srv
+  matrice et secrets a jour
+
+== 1. Adresse et DNS recus par DHCP
+  carte : enp0s8
+  [PASS] adresse 192.168.56.50/24 sur enp0s8
+  [PASS] adresse obtenue dynamiquement (bail DHCP)
+  [PASS] bail fourni par le serveur 192.168.56.10
+  [PASS] DNS recu : 192.168.56.10
+  [PASS] domaine recu : glsi.lan
+
+== 2. Resolutions DNS (serveur 192.168.56.10)
+  [PASS] A    srv.glsi.lan -> 192.168.56.10
+  [PASS] A    pc-win.glsi.lan -> 192.168.56.1
+  [PASS] A    cli-linux.glsi.lan -> 192.168.56.50
+  [PASS] CNAME fichiers.glsi.lan -> srv.glsi.lan.
+  [PASS] CNAME bureau.glsi.lan -> srv.glsi.lan.
+  [PASS] PTR  192.168.56.10 -> srv.glsi.lan.
+  [PASS] PTR  192.168.56.1 -> pc-win.glsi.lan.
+  [PASS] PTR  192.168.56.50 -> cli-linux.glsi.lan.
+  [PASS] reponse faisant autorite (drapeau aa)
+  [PASS] nom court 'srv' resolu par le systeme
+  [PASS] bureau.glsi.lan resolu par le systeme -> 192.168.56.10
+
+== 3. SSH par cle uniquement
+  [PASS] connexion par cle a cheikhouna@srv.glsi.lan
+  [PASS] mot de passe refuse (publickey seulement)
+
+== 4. Ports
+  [PASS] port 22 ouvert sur srv.glsi.lan
+  [PASS] port 53 ouvert sur srv.glsi.lan
+  [PASS] port 445 ouvert sur srv.glsi.lan
+  [PASS] port 3389 ouvert sur srv.glsi.lan
+  [PASS] port 6080 ouvert sur srv.glsi.lan
+  [PASS] port 139 ferme sur srv.glsi.lan
+  [PASS] port 5902 ferme sur srv.glsi.lan
+  [PASS] RDP joignable par bureau.glsi.lan:3389
+  [PASS] noVNC repond sur http://bureau.glsi.lan:6080/vnc.html
+  [PASS] port 445 ouvert sur pc-win.glsi.lan
+
+== 5. Matrice des droits (tests generes depuis /home/cheikhouna/tp-synthese-glsi/spec/matrice-droits.yaml)
+  [PASS] bouki sur projets : ecriture
+  [PASS] bouki sur direction : refuse (NT_STATUS_ACCESS_DENIED)
+  [PASS] bouki sur bouki : ecriture
+  [PASS] bouki sur toto : refuse (NT_STATUS_ACCESS_DENIED)
+  [PASS] toto sur projets : ecriture
+  [PASS] toto sur direction : refuse (NT_STATUS_ACCESS_DENIED)
+  [PASS] toto sur toto : ecriture
+  [PASS] toto sur bouki : refuse (NT_STATUS_ACCESS_DENIED)
+  [PASS] dg sur projets : ecriture
+  [PASS] dg sur direction : ecriture
+  [PASS] dg sur dg : ecriture
+  [PASS] dg sur bouki : refuse (NT_STATUS_ACCESS_DENIED)
+
+== 6. Refus de l'acces invite / anonyme
+  [PASS] anonyme refuse sur projets (NT_STATUS_ACCESS_DENIED)
+  [PASS] liste anonyme des partages refusee
+  [PASS] compte guest refuse
+
+== 7. Chiffrement du partage direction
+  [PASS] smb.conf de srv : server smb encrypt = required sur direction
+  [PASS] temoin : contenu lisible dans la capture sur projets (1 paquet(s))
+  [PASS] contenu illisible dans la capture sur direction (chiffre)
+
+== 8. Montage permanent du partage Direction de PC-WIN
+  [PASS] //pc-win.glsi.lan/Direction monte sur /mnt/direction
+  [PASS] ecriture possible dans /mnt/direction
+  [PASS] identifiants proteges : /etc/cifs-credentials/pcwin-direction (600, root)
+
+== BILAN : 49/49 tests reussis, 0 echec(s)
+Rapport enregistre : /home/cheikhouna/tp-synthese-glsi/tests/resultats/rapport-20261214-225102.txt

@@ -1,0 +1,16 @@
+// /etc/bind/named.conf.options - srv.glsi.lan
+options {
+    directory "/var/cache/bind";
+    // Ecoute : srv lui-meme et la carte hote uniquement (pas le pont)
+    listen-on { 127.0.0.1; 192.168.56.10; };
+    listen-on-v6 { none; };
+    // Requetes et recursion limitees au reseau du TP (pas de resolveur ouvert)
+    allow-query     { localhost; 192.168.56.0/24; };
+    recursion yes;
+    allow-recursion { localhost; 192.168.56.0/24; };
+    // Noms exterieurs relayes vers ces resolveurs
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    // Pas de transfert de zone (AXFR)
+    allow-transfer { none; };
+    dnssec-validation auto;
+};

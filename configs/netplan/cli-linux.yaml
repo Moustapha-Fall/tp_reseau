@@ -1,0 +1,11 @@
+# /etc/netplan/50-cli-linux.yaml - cli-linux (Ubuntu Server)
+# Seule la carte enp0s8 (hote uniquement) est utilisee, en DHCP (Kea).
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s8:
+      dhcp4: true
+      dhcp6: false
+      dhcp4-overrides:
+        use-domains: true

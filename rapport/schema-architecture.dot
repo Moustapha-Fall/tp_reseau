@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=TB, fontname="Liberation Serif", fontsize=11, nodesep=0.6, ranksep=0.7, bgcolor="white", pad=0.3];
+  node  [shape=box, style="rounded", fontname="Liberation Serif", fontsize=10, fillcolor="white", color="black"];
+  edge  [fontname="Liberation Serif", fontsize=9, color="black"];
+
+  internet [label="Internet\n(partage de connexion, adresses variables)", shape=ellipse, fillcolor="white", color="black"];
+
+  kali [label="Kali  -  PC de Moustapha\nposte d'administration\n(hors réseau 192.168.56.0/24)"];
+
+  subgraph cluster_pc {
+    label="PC physique de Cheikh (Windows 11, hôte VirtualBox)"; style="rounded,dashed"; color="black"; fontsize=10;
+    pcwin [label="PC-WIN  (pc-win.glsi.lan)\ncarte hôte uniquement : 192.168.56.1\nServeur SMB « Direction »\nClient DNS (NRPT), SSH, RDP, noVNC, SMB", fillcolor="white", color="black"];
+    srv [label="srv  (srv.glsi.lan)  -  VM Ubuntu 26.04\nenp0s3 : pont (Internet, adresse variable)\nenp0s8 : 192.168.56.10\nKea DHCP, BIND9, SSH, xrdp,\nVNC + noVNC, Samba\nalias : fichiers, bureau"];
+    cli [label="cli-linux  (cli-linux.glsi.lan)  -  VM Ubuntu Server\nenp0s8 : 192.168.56.50 (réservation Kea)\nClient DHCP, DNS, SSH, SMB/CIFS\nLance les tests automatisés"];
+    {rank=same; pcwin; srv; cli}
+    lan [label="Réseau hôte uniquement 192.168.56.0/24\n(pas de passerelle, DHCP VirtualBox désactivé)", shape=box, style="solid", fillcolor="white", color="black"];
+  }
+
+  internet -> pcwin [label=" Wi-Fi", dir=both];
+  internet -> srv   [label=" pont (enp0s3)", dir=both, style=dashed];
+  pcwin -> lan [dir=both, arrowhead=none, arrowtail=none];
+  srv   -> lan [dir=both, arrowhead=none, arrowtail=none, label=" enp0s8"];
+  kali -> internet [label=" partage de connexion", dir=both];
+  kali -> srv [label=" SSH vers l'adresse pont de srv", style=bold, constraint=false];
+  cli   -> lan [dir=both, arrowhead=none, arrowtail=none, label=" enp0s8"];
+
+}
