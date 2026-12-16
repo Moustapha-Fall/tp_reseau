@@ -24,7 +24,7 @@ Le rapport complet est dans [`rapport/rapport.md`](rapport/rapport.md), avec sa 
 
 Le réseau 192.168.56.0/24 n'a pas de passerelle. Seul srv a Internet, par sa carte en pont (enp0s3), dont l'adresse est variable et n'apparaît dans aucune configuration. Kea n'écoute que sur enp0s8.
 
-Organisation : Cheikh travaillait sur son PC (VirtualBox, Windows). Moustapha administrait srv en SSH depuis sa machine Kali, par le réseau du partage de connexion (carte pont de srv). La Kali ne fait pas partie du réseau 192.168.56.0/24.
+Organisation : Cheikh travaillait sur son PC (VirtualBox, Windows). Moustapha administrait srv en SSH depuis sa machine Kali, qui est sur le même réseau que la première carte de srv (enp0s3, en pont sur le partage de connexion).
 
 Démarrage de Kea : le fichier `configs/systemd/kea-dhcp4-server.service.d/attente-reseau.conf` fait attendre la carte enp0s8 à Kea. Installation sur srv : `sudo mkdir -p /etc/systemd/system/kea-dhcp4-server.service.d`, copie du fichier dans ce dossier, puis `sudo systemctl daemon-reload`. Si cli-linux n'a quand même pas d'adresse : `sudo ./scripts/deployer-configs.sh kea` sur srv, puis `sudo networkctl renew enp0s8` sur cli-linux.
 

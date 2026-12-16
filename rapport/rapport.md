@@ -39,9 +39,9 @@ Tous les fichiers de configuration, les scripts et les tests sont versionnés da
 | PC-WIN | PC physique Windows 11 de Cheikh | hôte VirtualBox ; serveur SMB du partage `Direction` ; client DNS (règle NRPT), SSH, RDP, noVNC et SMB |
 | srv | VM Ubuntu 26.04 (Desktop) | serveur DHCP (Kea), DNS (BIND9), SSH, RDP (xrdp), VNC + noVNC, Samba |
 | cli-linux | VM Ubuntu Server 26.04 | client DHCP, DNS, SSH et SMB/CIFS ; lance les tests automatisés |
-| Kali (Moustapha) | PC de Moustapha | poste d'administration : connexion SSH à srv pour taper les commandes |
+| Kali (Moustapha) | PC de Moustapha | poste d'administration, sur le même réseau que la première carte de srv (enp0s3, pont) : connexion SSH à srv pour taper les commandes |
 
-**Organisation du binôme.** Cheikh travaillait sur son PC (VirtualBox, Windows et consoles des VM). Moustapha s'est connecté en SSH depuis sa machine Kali à srv, par le réseau du partage de connexion (carte pont de srv), pour taper les commandes de configuration. La Kali ne fait pas partie du réseau 192.168.56.0/24 : elle sert seulement de poste d'administration.
+**Organisation du binôme.** Cheikh travaillait sur son PC (VirtualBox, Windows et consoles des VM). Moustapha s'est connecté en SSH depuis sa machine Kali à srv pour taper les commandes de configuration. La Kali est sur le même réseau que la première carte de srv (enp0s3, en pont sur le partage de connexion) : c'est par ce réseau que passe la connexion SSH.
 
 Une même machine peut être serveur pour un service et client pour un autre. PC-WIN, par exemple, partage le dossier `Direction` (serveur SMB) tout en accédant aux partages Samba de srv (client SMB).
 

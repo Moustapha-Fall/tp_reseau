@@ -5,7 +5,7 @@ digraph G {
 
   internet [label="Internet\n(partage de connexion, adresses variables)", shape=ellipse, fillcolor="white", color="black"];
 
-  kali [label="Kali  -  PC de Moustapha\nposte d'administration\n(hors réseau 192.168.56.0/24)"];
+  kali [label="Kali  -  PC de Moustapha\nposte d'administration\nmême réseau que enp0s3 de srv"];
 
   subgraph cluster_pc {
     label="PC physique de Cheikh (Windows 11, hôte VirtualBox)"; style="rounded,dashed"; color="black"; fontsize=10;
@@ -21,7 +21,7 @@ digraph G {
   pcwin -> lan [dir=both, arrowhead=none, arrowtail=none];
   srv   -> lan [dir=both, arrowhead=none, arrowtail=none, label=" enp0s8"];
   kali -> internet [label=" partage de connexion", dir=both];
-  kali -> srv [label=" SSH vers l'adresse pont de srv", style=bold, constraint=false];
+  kali -> srv [label=" SSH vers srv (enp0s3)", style=bold, constraint=false];
   cli   -> lan [dir=both, arrowhead=none, arrowtail=none, label=" enp0s8"];
 
 }
